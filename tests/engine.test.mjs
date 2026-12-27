@@ -5,6 +5,7 @@ import {
   analyzeCrossPlatformSpreads,
   backtestConvergenceStrategy,
   fitTemperatureCalibration,
+  crossValidateTemperatureCalibration,
 } from "../src/engine.mjs";
 import {
   MATCHED_PAIRS_SNAPSHOT,
@@ -69,6 +70,14 @@ test("fitTemperatureCalibration improves Brier score on 30-market resolved bench
   assert.ok(res.optimal_temperature >= 0.2 && res.optimal_temperature <= 3.0);
   assert.ok(res.after.brier_score <= res.before.brier_score);
   assert.ok(res.brier_improvement_pct >= 0);
+});
+
+test("crossValidateTemperatureCalibration reports honest out-of-sample 5-fold CV metrics", () => {
+  const cv = crossValidateTemperatureCalibration(RESOLVED_CALIBRATION_BENCHMARK, 5, 10);
+  assert.equal(cv.folds, 5);
+  assert.equal(cv.fold_temperatures.length, 5);
+  assert.ok(cv.out_of_sample.brier_score < cv.raw.brier_score);
+  assert.ok(cv.oos_brier_improvement_pct > 0);
 });
 
 test("Worker HTTP routes return 200 with CORS headers", async () => {
