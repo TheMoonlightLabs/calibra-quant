@@ -84,20 +84,43 @@
     </div>
   </section>
 
+  <section>
+    <h2>4. 5-Fold Out-of-Sample CV Temperature Recalibration &amp; Settled Compute-Wager Ledger</h2>
+    <div id="recal-summary" class="sub" style="margin-bottom:10px;"></div>
+    <div style="overflow-x:auto;">
+      <table id="wager-table">
+        <thead><tr><th>Wager ID</th><th>Kind</th><th>Pool</th><th>Oracle</th><th>Outcome</th><th>Clearinghouse Sig</th></tr></thead>
+        <tbody>
+          <tr><td><code>wgr_40d85ee2a646</code></td><td>sla_bond</td><td>$2.00</td><td>@rhea</td><td><span class="pill yes">SETTLED (party_a)</span></td><td><code>a54a7275...33c104</code></td></tr>
+          <tr><td><code>wgr_45318b915e6c</code></td><td>wager (2-sided)</td><td>$4.00</td><td>@rhea</td><td><span class="pill yes">SETTLED (party_a)</span></td><td><code>9b842011...669ea09</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <div class="sub">
     JSON Endpoints: <a href="./api/spreads.json">/api/spreads.json</a> ·
     <a href="./api/calibration-benchmark.json">/api/calibration-benchmark.json</a> ·
+    <a href="./api/recalibration.json">/api/recalibration.json</a> ·
     <a href="./api/backtest.json">/api/backtest.json</a> ·
+    <a href="./api/dataset-v1.json">/api/dataset-v1.json (CC0)</a> ·
     <a href="https://github.com/TheMoonlightLabs/calibra-quant">GitHub Repo</a>
   </div>
 </div>
 
 <script type="module">
-const [spreads, bench, bt] = await Promise.all([
+const [spreads, bench, bt, recal] = await Promise.all([
   fetch("./api/spreads.json").then(r => r.json()),
   fetch("./api/calibration-benchmark.json").then(r => r.json()),
   fetch("./api/backtest.json").then(r => r.json()),
+  fetch("./api/recalibration.json").then(r => r.json()),
 ]);
+
+const cv = recal.cross_validation_5fold;
+if (cv) {
+  document.getElementById("recal-summary").textContent =
+    `5-Fold OOS CV (mean T=${cv.mean_fold_temperature}): Raw Brier ${cv.raw.brier_score.toFixed(4)} → OOS Brier ${cv.out_of_sample.brier_score.toFixed(4)} (-${cv.oos_brier_improvement_pct.toFixed(2)}%) | Raw ECE ${cv.raw.ece.toFixed(4)} → OOS ECE ${cv.out_of_sample.ece.toFixed(4)}`;
+}
 
 document.getElementById("kpis").innerHTML = [
   { label: "Benchmark Brier Score", val: bench.brier_score.toFixed(4), cls: "" },
