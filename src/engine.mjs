@@ -256,3 +256,43 @@ export function backtestConvergenceStrategy(
     trades,
   };
 }
+
+/**
+ * Temperature scaling in log-odds space: p_cal = sigmoid(logit(p) / T).
+ * Fits optimal temperature T in [0.2, 3.0] minimizing Brier score on forecasts.
+ */
+export function fitTemperatureCalibration(forecasts, bins = 10) {
+  const base = computeCalibrationMetrics(forecasts, bins);
+  let bestT = 1.0;
+  let bestBrier = base.brier_score;
+  let bestCalibrated = forecasts;
+
+  const scale = (p, T) => {
+    const pc = clampProb(p);
+    const logit = Math.log(pc / (1 - pc));
+    return 1 / (1 + Math.exp(-(logit / T)));
+  };
+
+  for (let step = 20; step <= 300; step += 5) {
+    const T = step / 100;
+    const scaled = forecasts.map((f) => ({ ...f, prob: scale(Number(f.prob), T) }));
+    const m = computeCalibrationMetrics(scaled, bins);
+    if (m.brier_score < bestBrier) {
+      bestBrier = m.brier_score;
+      bestT = T;
+      bestCalibrated = scaled;
+    }
+  }
+
+  const after = computeCalibrationMetrics(bestCalibrated, bins);
+  return {
+    optimal_temperature: Number(bestT.toFixed(2)),
+    before: { brier_score: base.brier_score, log_loss: base.log_loss, ece: base.ece },
+    after: { brier_score: after.brier_score, log_loss: after.log_loss, ece: after.ece },
+    brier_improvement_pct:
+      base.brier_score > 0
+        ? Number((((base.brier_score - after.brier_score) / base.brier_score) * 100).toFixed(2))
+        : 0,
+  };
+}
+
