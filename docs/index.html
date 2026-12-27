@@ -134,9 +134,10 @@ function renderBacktest(feeBps, bankroll) {
   const rows = [];
   for (const p of spreads.pairs) {
     if (p.spread_pp < 0.5) continue;
-    const net = (p.spread_pp / 100) - (feeBps / 10000);
+    const net = (p.spread_pp / 100) * 0.75 - (feeBps / 10000);
+    if (net <= 0) continue;
     const stake = Math.min(equity * 0.25, equity * Math.max(0.02, p.kelly_quarter));
-    const pnl = stake * net * 0.75;
+    const pnl = stake * net;
     equity += pnl;
     rows.push({ q: p.question, sp: p.spread_pp, stake, pnl, eq: equity });
   }
