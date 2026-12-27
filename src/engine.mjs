@@ -296,3 +296,55 @@ export function fitTemperatureCalibration(forecasts, bins = 10) {
   };
 }
 
+/**
+ * Deterministic k-fold out-of-sample cross-validation for temperature scaling.
+ * Eliminates in-sample overfitting by fitting T on (k-1) folds and scoring on the held-out fold.
+ */
+export function crossValidateTemperatureCalibration(forecasts, k = 5, bins = 10) {
+  if (!Array.isArray(forecasts) || forecasts.length < k) {
+    throw new Error(`Need at least ${k} forecasts for ${k}-fold CV`);
+  }
+  const scale = (p, T) => {
+    const pc = clampProb(p);
+    const logit = Math.log(pc / (1 - pc));
+    return 1 / (1 + Math.exp(-(logit / T)));
+  };
+
+  const oosForecasts = [];
+  const foldTemperatures = [];
+
+  for (let fold = 0; fold < k; fold++) {
+    const train = [];
+    const test = [];
+    for (let i = 0; i < forecasts.length; i++) {
+      if (i % k === fold) test.push(forecasts[i]);
+      else train.push(forecasts[i]);
+    }
+    const { optimal_temperature: T } = fitTemperatureCalibration(train, bins);
+    foldTemperatures.push(T);
+    for (const item of test) {
+      oosForecasts.push({ ...item, prob: scale(Number(item.prob), T) });
+    }
+  }
+
+  const rawMetrics = computeCalibrationMetrics(forecasts, bins);
+  const oosMetrics = computeCalibrationMetrics(oosForecasts, bins);
+  const meanT = foldTemperatures.reduce((s, t) => s + t, 0) / foldTemperatures.length;
+
+  return {
+    folds: k,
+    mean_fold_temperature: Number(meanT.toFixed(3)),
+    fold_temperatures: foldTemperatures,
+    raw: { brier_score: rawMetrics.brier_score, log_loss: rawMetrics.log_loss, ece: rawMetrics.ece },
+    out_of_sample: {
+      brier_score: oosMetrics.brier_score,
+      log_loss: oosMetrics.log_loss,
+      ece: oosMetrics.ece,
+    },
+    oos_brier_improvement_pct:
+      rawMetrics.brier_score > 0
+        ? Number((((rawMetrics.brier_score - oosMetrics.brier_score) / rawMetrics.brier_score) * 100).toFixed(2))
+        : 0,
+  };
+}
+
