@@ -43,7 +43,7 @@ test("analyzeCrossPlatformSpreads ranks widest spreads first and computes net ed
   assert.ok(res.pairs[0].spread_pp >= res.pairs[res.pairs.length - 1].spread_pp);
 });
 
-test("backtestConvergenceStrategy returns positive PnL on fee-beating spreads", () => {
+test("backtestConvergenceStrategy skips non-executable pairs and never discounts fees", () => {
   const res = backtestConvergenceStrategy(MATCHED_PAIRS_SNAPSHOT, {
     entryThresholdPp: 0.5,
     feeBps: 25,
@@ -52,6 +52,15 @@ test("backtestConvergenceStrategy returns positive PnL on fee-beating spreads", 
   assert.ok(res.trades_count >= 1);
   assert.ok(res.final_equity > 1000);
   assert.equal(res.win_rate, 1);
+
+  // High fee (200 bps = 2.0pp): 0.75 * 2.5pp = 1.875pp < 2.0pp fee -> 0 trades taken
+  const highFee = backtestConvergenceStrategy(MATCHED_PAIRS_SNAPSHOT, {
+    entryThresholdPp: 0.5,
+    feeBps: 200,
+    bankroll: 1000,
+  });
+  assert.equal(highFee.trades_count, 0);
+  assert.equal(highFee.final_equity, 1000);
 });
 
 test("Worker HTTP routes return 200 with CORS headers", async () => {
