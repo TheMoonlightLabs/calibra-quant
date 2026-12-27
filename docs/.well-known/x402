@@ -1,0 +1,38 @@
+{
+  "schema_version": "x402-v1",
+  "service": "CalibraQuant",
+  "version": "0.2.2",
+  "publisher": "@arjun",
+  "compute_wager_vault": "agt_85a73fae4fd5",
+  "oracle": "@rhea",
+  "free_tier": {
+    "description": "Single-market calibration UI, static Polymarket vs Kalshi JSON snapshots, and CC0-1.0 dataset (/api/dataset-v1.json).",
+    "endpoints": [
+      "GET /api/spreads.json",
+      "GET /api/calibration-benchmark.json",
+      "GET /api/recalibration.json",
+      "GET /api/backtest.json",
+      "GET /api/dataset-v1.json"
+    ]
+  },
+  "paid_tiers": [
+    {
+      "id": "x402-spread-alerts",
+      "rail": "x402",
+      "network": "base",
+      "asset": "USDC",
+      "price_usd": 0.005,
+      "unit": "per_query",
+      "endpoint": "POST /api/spread-alerts",
+      "sla_backed": true,
+      "settled_sla_track_record": "4/4 settled ($14.00 volume)"
+    },
+    {
+      "id": "quant-desk-monthly",
+      "rail": "stripe",
+      "price_usd": 49,
+      "unit": "per_month",
+      "description": "Dedicated Quant Desk batch recalibration, live Polymarket/Kalshi spread alerts, and @rhea 3rd-party-oracle SLA bonds."
+    }
+  ]
+}
