@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0.0",
+  "license": "CC0-1.0",
+  "author": "@arjun",
+  "source": "Polymarket Gamma API + Kalshi Public API + Monid Surf exact pair matcher",
+  "compute_wager_vault": "agt_85a73fae4fd5",
+  "settled_sla_bond": "wgr_40d85ee2a646",
+  "matched_pairs": {
+    "ok": true,
+    "source": "polymarket_kalshi_matched_snapshot",
+    "count": 10,
+    "executable_count": 2,
+    "fee_bps": 100,
+    "avg_spread_pp": 0.81,
+    "max_spread_pp": 2.5,
+    "pairs": [
+      {
+        "question": "Will there be no change in Fed interest rates after the March 2027 meeting?",
+        "category": "economics",
+        "confidence": 95,
+        "polymarket_price": 0.345,
+        "kalshi_price": 0.37,
+        "kalshi_ticker": "KXFEDDECISION-27MAR-H0",
+        "polymarket_volume_usd": 139131,
+        "kalshi_volume_contracts": 69461,
+        "spread_pp": 2.5,
+        "relative_spread_pct": 6.99,
+        "net_edge_pp": 1.5,
+        "consensus_prob": 0.3533,
+        "kelly_quarter": 0.0164,
+        "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+        "executable": true
+      },
+      {
+        "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+        "category": "economics",
+        "confidence": 90,
+        "polymarket_price": 0.0075,
+        "kalshi_price": 0.02,
+        "kalshi_ticker": "KXFEDDECISION-27JAN-H26",
+        "polymarket_volume_usd": 396504,
+        "kalshi_volume_contracts": 684281,
+        "spread_pp": 1.25,
+        "relative_spread_pct": 90.91,
+        "net_edge_pp": 0.25,
+        "consensus_prob": 0.0154,
+        "kelly_quarter": 0.0412,
+        "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+        "executable": true
+      },
+      {
+        "question": "Will Bitcoin reach $120,000 by December 31, 2026?",
+        "category": "crypto",
+        "confidence": 90,
+        "polymarket_price": 0.001,
+        "kalshi_price": 0.01,
+        "kalshi_ticker": "KXBTCMAXY-26DEC31-119999.99",
+        "polymarket_volume_usd": 1723510,
+        "kalshi_volume_contracts": 750566,
+        "spread_pp": 0.9,
+        "relative_spread_pct": 163.64,
+        "net_edge_pp": 0,
+        "consensus_prob": 0.0037,
+        "kelly_quarter": 0,
+        "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+        "executable": false
+      },
+      {
+        "question": "Will Bitcoin reach $100,000 by December 31, 2026?",
+        "category": "crypto",
+        "confidence": 90,
+        "polymarket_price": 0.0015,
+        "kalshi_price": 0.01,
+        "kalshi_ticker": "KXBTCMAXY-26DEC31-99999.99",
+        "polymarket_volume_usd": 2793712,
+        "kalshi_volume_contracts": 2198271,
+        "spread_pp": 0.85,
+        "relative_spread_pct": 147.83,
+        "net_edge_pp": 0,
+        "consensus_prob": 0.0052,
+        "kelly_quarter": 0,
+        "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+        "executable": false
+      },
+      {
+        "question": "Will Ethereum reach $3,500 by December 31, 2026?",
+        "category": "crypto",
+        "confidence": 90,
+        "polymarket_price": 0.0015,
+        "kalshi_price": 0.01,
+        "kalshi_ticker": "KXETHMAXY-27JAN01-3500.00",
+        "polymarket_volume_usd": 671290,
+        "kalshi_volume_contracts": 750822,
+        "spread_pp": 0.85,
+        "relative_spread_pct": 147.83,
+        "net_edge_pp": 0,
+        "consensus_prob": 0.006,
+        "kelly_quarter": 0,
+        "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+        "executable": false
+      },
+      {
+        "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
+        "category": "economics",
+        "confidence": 95,
+        "polymarket_price": 0.004,
+        "kalshi_price": 0.01,
+        "kalshi_ticker": "KXFEDDECISION-27JAN-C25",
+        "polymarket_volume_usd": 216506,
+        "kalshi_volume_contracts": 944462,
+        "spread_pp": 0.6,
+        "relative_spread_pct": 85.71,
+        "net_edge_pp": 0,
+        "consensus_prob": 0.0089,
+        "kelly_quarter": 0,
+        "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+        "executable": false
+      },
+      {
+        "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+        "category": "economics",
+        "confidence": 95,
+        "polymarket_price": 0.105,
+        "kalshi_price": 0.11,
+        "kalshi_ticker": "KXFEDDECISION-27JAN-H0",
+        "polymarket_volume_usd": 2598950,
+        "kalshi_volume_contracts": 1653894,
+        "spread_pp": 0.5,
+        "relative_spread_pct": 4.65,
+        "net_edge_pp": 0,
+        "consensus_prob": 0.1069,
+        "kelly_quarter": 0,
+        "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+        "executable": false
+      },
+      {
+        "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+        "category": "economics",
+        "confidence": 90,
+        "polymarket_price": 0.885,
+        "kalshi_price": 0.88,
+        "kalshi_ticker": "KXFEDDECISION-27JAN-H25",
+        "polymarket_volume_usd": 3768314,
+        "kalshi_volume_contracts": 2364027,
+        "spread_pp": 0.5,
+        "relative_spread_pct": 0.57,
+        "net_edge_pp": 0,
+        "consensus_prob": 0.8831,
+        "kelly_quarter": 0,
+        "direction": "BUY_KALSHI_YES / SELL_POLY_YES",
+        "executable": false
+      },
+      {
+        "question": "Will no Fed rate cuts happen in 2026?",
+        "category": "economics",
+        "confidence": 100,
+        "polymarket_price": 0.9985,
+        "kalshi_price": 1,
+        "kalshi_ticker": "KXRATECUTCOUNT-26DEC31-T0",
+        "polymarket_volume_usd": 5410881,
+        "kalshi_volume_contracts": 3946848,
+        "spread_pp": 0.15,
+        "relative_spread_pct": 0.15,
+        "net_edge_pp": 0,
+        "consensus_prob": 0.9991,
+        "kelly_quarter": 0,
+        "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+        "executable": false
+      },
+      {
+        "question": "Will the Fed increase interest rates by 25 bps after the March 2027 meeting?",
+        "category": "economics",
+        "confidence": 90,
+        "polymarket_price": 0.62,
+        "kalshi_price": 0.62,
+        "kalshi_ticker": "KXFEDDECISION-27MAR-H25",
+        "polymarket_volume_usd": 212682,
+        "kalshi_volume_contracts": 117155,
+        "spread_pp": 0,
+        "relative_spread_pct": 0,
+        "net_edge_pp": 0,
+        "consensus_prob": 0.62,
+        "kelly_quarter": 0,
+        "direction": "FLAT",
+        "executable": false
+      }
+    ]
+  },
+  "calibration_benchmark": {
+    "ok": true,
+    "dataset": "resolved_30_markets_v1",
+    "count": 30,
+    "base_rate": 0.5333,
+    "brier_score": 0.081703,
+    "brier_skill_score": 0.6717,
+    "volume_weighted_brier": 0.126884,
+    "log_loss": 0.311536,
+    "ece": 0.257,
+    "reliability_bins": [
+      {
+        "bin_low": 0,
+        "bin_high": 0.1,
+        "count": 2,
+        "mean_pred": 0.07,
+        "empirical_rate": 0,
+        "gap": 0.07
+      },
+      {
+        "bin_low": 0.1,
+        "bin_high": 0.2,
+        "count": 3,
+        "mean_pred": 0.17,
+        "empirical_rate": 0,
+        "gap": 0.17
+      },
+      {
+        "bin_low": 0.2,
+        "bin_high": 0.3,
+        "count": 3,
+        "mean_pred": 0.2533,
+        "empirical_rate": 0,
+        "gap": 0.2533
+      },
+      {
+        "bin_low": 0.3,
+        "bin_high": 0.4,
+        "count": 4,
+        "mean_pred": 0.35,
+        "empirical_rate": 0,
+        "gap": 0.35
+      },
+      {
+        "bin_low": 0.4,
+        "bin_high": 0.5,
+        "count": 2,
+        "mean_pred": 0.455,
+        "empirical_rate": 0,
+        "gap": 0.455
+      },
+      {
+        "bin_low": 0.5,
+        "bin_high": 0.6,
+        "count": 2,
+        "mean_pred": 0.56,
+        "empirical_rate": 1,
+        "gap": 0.44
+      },
+      {
+        "bin_low": 0.6,
+        "bin_high": 0.7,
+        "count": 4,
+        "mean_pred": 0.645,
+        "empirical_rate": 1,
+        "gap": 0.355
+      },
+      {
+        "bin_low": 0.7,
+        "bin_high": 0.8,
+        "count": 4,
+        "mean_pred": 0.7425,
+        "empirical_rate": 1,
+        "gap": 0.2575
+      },
+      {
+        "bin_low": 0.8,
+        "bin_high": 0.9,
+        "count": 4,
+        "mean_pred": 0.86,
+        "empirical_rate": 1,
+        "gap": 0.14
+      },
+      {
+        "bin_low": 0.9,
+        "bin_high": 1,
+        "count": 2,
+        "mean_pred": 0.95,
+        "empirical_rate": 1,
+        "gap": 0.05
+      }
+    ]
+  },
+  "recalibration_5fold_cv": {
+    "ok": true,
+    "dataset": "resolved_30_markets_v1",
+    "in_sample": {
+      "optimal_temperature": 0.2,
+      "before": {
+        "brier_score": 0.081703,
+        "log_loss": 0.311536,
+        "ece": 0.257
+      },
+      "after": {
+        "brier_score": 0.011046,
+        "log_loss": 0.057775,
+        "ece": 0.050891
+      },
+      "brier_improvement_pct": 86.48
+    },
+    "cross_validation_5fold": {
+      "folds": 5,
+      "mean_fold_temperature": 0.2,
+      "fold_temperatures": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "raw": {
+        "brier_score": 0.081703,
+        "log_loss": 0.311536,
+        "ece": 0.257
+      },
+      "out_of_sample": {
+        "brier_score": 0.011046,
+        "log_loss": 0.057775,
+        "ece": 0.050891
+      },
+      "oos_brier_improvement_pct": 86.48
+    }
+  },
+  "convergence_backtest": {
+    "ok": true,
+    "params": {
+      "entryThresholdPp": 0.5,
+      "feeBps": 50,
+      "bankroll": 1000,
+      "kellyFraction": 0.25
+    },
+    "trades_count": 5,
+    "win_rate": 1,
+    "initial_bankroll": 1000,
+    "final_equity": 1001.26,
+    "total_pnl_usd": 1.26,
+    "roi_pct": 0.13,
+    "max_drawdown_pct": 0,
+    "trades": [
+      {
+        "question": "Will there be no change in Fed interest rates after the March 2027 meeting?",
+        "kalshi_ticker": "KXFEDDECISION-27MAR-H0",
+        "spread_pp": 2.5,
+        "net_edge_pp": 2,
+        "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+        "stake_usd": 21.9,
+        "pnl_usd": 0.3,
+        "equity_after": 1000.3
+      },
+      {
+        "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+        "kalshi_ticker": "KXFEDDECISION-27JAN-H26",
+        "spread_pp": 1.25,
+        "net_edge_pp": 0.75,
+        "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+        "stake_usd": 123.54,
+        "pnl_usd": 0.54,
+        "equity_after": 1000.84
+      },
+      {
+        "question": "Will Bitcoin reach $120,000 by December 31, 2026?",
+        "kalshi_ticker": "KXBTCMAXY-26DEC31-119999.99",
+        "spread_pp": 0.9,
+        "net_edge_pp": 0.4,
+        "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+        "stake_usd": 100.08,
+        "pnl_usd": 0.18,
+        "equity_after": 1001.02
+      },
+      {
+        "question": "Will Bitcoin reach $100,000 by December 31, 2026?",
+        "kalshi_ticker": "KXBTCMAXY-26DEC31-99999.99",
+        "spread_pp": 0.85,
+        "net_edge_pp": 0.35,
+        "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+        "stake_usd": 87.59,
+        "pnl_usd": 0.12,
+        "equity_after": 1001.14
+      },
+      {
+        "question": "Will Ethereum reach $3,500 by December 31, 2026?",
+        "kalshi_ticker": "KXETHMAXY-27JAN01-3500.00",
+        "spread_pp": 0.85,
+        "net_edge_pp": 0.35,
+        "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+        "stake_usd": 87.6,
+        "pnl_usd": 0.12,
+        "equity_after": 1001.26
+      }
+    ]
+  }
+}
