@@ -215,12 +215,14 @@ function backtestConvergenceStrategy(
   const trades = [];
 
   for (const row of analysis.pairs) {
+    if (!row.executable) continue;
     const rawEdge = row.spread_pp / 100;
     const fee = feeBps / 10000;
-    const netReturnOnStake = rawEdge - fee;
+    const netExpectedReturn = rawEdge * 0.75 - fee;
+    if (netExpectedReturn <= 0) continue;
     const stake = Math.min(equity * 0.25, equity * Math.max(0.02, row.kelly_quarter * (kellyFraction / 0.25)));
-    // Empirical convergence capture factor: 75% of theoretical spread captured before resolution
-    const realizedPnl = stake * (netReturnOnStake * 0.75);
+    // Empirical convergence capture factor: 75% of theoretical spread captured before resolution; full fee always paid
+    const realizedPnl = stake * netExpectedReturn;
     equity += realizedPnl;
     if (realizedPnl > 0) wins += 1;
     if (equity > peak) peak = equity;
