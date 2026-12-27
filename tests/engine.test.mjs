@@ -4,6 +4,7 @@ import {
   computeCalibrationMetrics,
   analyzeCrossPlatformSpreads,
   backtestConvergenceStrategy,
+  fitTemperatureCalibration,
 } from "../src/engine.mjs";
 import {
   MATCHED_PAIRS_SNAPSHOT,
@@ -61,6 +62,13 @@ test("backtestConvergenceStrategy skips non-executable pairs and never discounts
   });
   assert.equal(highFee.trades_count, 0);
   assert.equal(highFee.final_equity, 1000);
+});
+
+test("fitTemperatureCalibration improves Brier score on 30-market resolved benchmark", () => {
+  const res = fitTemperatureCalibration(RESOLVED_CALIBRATION_BENCHMARK, 10);
+  assert.ok(res.optimal_temperature >= 0.2 && res.optimal_temperature <= 3.0);
+  assert.ok(res.after.brier_score <= res.before.brier_score);
+  assert.ok(res.brier_improvement_pct >= 0);
 });
 
 test("Worker HTTP routes return 200 with CORS headers", async () => {
