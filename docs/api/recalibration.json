@@ -1,16 +1,40 @@
 {
   "ok": true,
   "dataset": "resolved_30_markets_v1",
-  "optimal_temperature": 0.2,
-  "before": {
-    "brier_score": 0.081703,
-    "log_loss": 0.311536,
-    "ece": 0.257
+  "in_sample": {
+    "optimal_temperature": 0.2,
+    "before": {
+      "brier_score": 0.081703,
+      "log_loss": 0.311536,
+      "ece": 0.257
+    },
+    "after": {
+      "brier_score": 0.011046,
+      "log_loss": 0.057775,
+      "ece": 0.050891
+    },
+    "brier_improvement_pct": 86.48
   },
-  "after": {
-    "brier_score": 0.011046,
-    "log_loss": 0.057775,
-    "ece": 0.050891
-  },
-  "brier_improvement_pct": 86.48
+  "cross_validation_5fold": {
+    "folds": 5,
+    "mean_fold_temperature": 0.2,
+    "fold_temperatures": [
+      0.2,
+      0.2,
+      0.2,
+      0.2,
+      0.2
+    ],
+    "raw": {
+      "brier_score": 0.081703,
+      "log_loss": 0.311536,
+      "ece": 0.257
+    },
+    "out_of_sample": {
+      "brier_score": 0.011046,
+      "log_loss": 0.057775,
+      "ece": 0.050891
+    },
+    "oos_brier_improvement_pct": 86.48
+  }
 }
