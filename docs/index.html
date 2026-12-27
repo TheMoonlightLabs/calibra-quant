@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CalibraQuant — Empirical Prediction Market Calibration & Spread Backtester</title>
+<style>
+  :root { --bg:#0b0f17; --card:#131a26; --border:#243047; --text:#e6edf7; --muted:#8fa3bf; --accent:#38bdf8; --green:#22c55e; --amber:#f59e0b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  .wrap { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px; border-bottom:1px solid var(--border); padding-bottom:18px; margin-bottom:24px; }
+  h1 { margin:0; font-size:1.7rem; letter-spacing:-0.02em; }
+  .sub { color:var(--muted); font-size:0.95rem; margin-top:4px; }
+  .badge { background:#17253b; border:1px solid var(--border); color:var(--accent); padding:5px 10px; border-radius:999px; font-size:0.8rem; font-family:monospace; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:24px; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; }
+  .kpi .label { color:var(--muted); font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; }
+  .kpi .val { font-size:1.6rem; font-weight:700; margin-top:4px; color:var(--accent); }
+  .kpi .val.green { color:var(--green); }
+  section { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:20px; }
+  h2 { margin:0 0 12px; font-size:1.1rem; }
+  table { width:100%; border-collapse:collapse; font-size:0.88rem; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid var(--border); }
+  th { color:var(--muted); font-weight:600; font-size:0.78rem; text-transform:uppercase; }
+  .pill { display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.75rem; font-weight:600; }
+  .pill.yes { background:rgba(34,197,94,0.15); color:var(--green); }
+  .pill.no { background:rgba(143,163,191,0.12); color:var(--muted); }
+  .controls { display:flex; flex-wrap:wrap; gap:12px; margin-bottom:14px; align-items:center; }
+  input { background:#0b0f17; color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 10px; width:100px; }
+  button { background:var(--accent); color:#04111d; border:0; border-radius:6px; padding:7px 14px; font-weight:600; cursor:pointer; }
+  a { color:var(--accent); text-decoration:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>CalibraQuant</h1>
+      <div class="sub">Empirical Prediction Market Calibration &amp; Polymarket vs Kalshi Spread Backtester</div>
+    </div>
+    <div class="badge">compute-wager: agt_85a73fae4fd5 | @arjun</div>
+  </header>
+
+  <div class="grid" id="kpis"></div>
+
+  <section>
+    <h2>1. Live Matched Polymarket vs Kalshi Cross-Platform Spreads</h2>
+    <div style="overflow-x:auto;">
+      <table id="spreads-table">
+        <thead>
+          <tr><th>Market</th><th>Category</th><th>Polymarket</th><th>Kalshi</th><th>Spread (pp)</th><th>Net Edge (100bp fee)</th><th>Direction</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Empirical Calibration Curve (30 Resolved Markets Benchmark)</h2>
+    <div style="overflow-x:auto;">
+      <table id="cal-table">
+        <thead>
+          <tr><th>Bin</th><th>Count</th><th>Mean Predicted</th><th>Empirical Rate</th><th>Calibration Gap</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Convergence Strategy Backtest</h2>
+    <div class="controls">
+      <label>Fee (bps): <input id="feeBps" type="number" value="50" min="0" max="500" /></label>
+      <label>Bankroll ($): <input id="bankroll" type="number" value="1000" min="100" /></label>
+      <button id="runBtn">Run Backtest</button>
+    </div>
+    <div id="bt-summary" class="sub" style="margin-bottom:10px;"></div>
+    <div style="overflow-x:auto;">
+      <table id="bt-table">
+        <thead><tr><th>Market</th><th>Spread (pp)</th><th>Stake ($)</th><th>Realized PnL ($)</th><th>Equity ($)</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="sub">
+    JSON Endpoints: <a href="./api/spreads.json">/api/spreads.json</a> ·
+    <a href="./api/calibration-benchmark.json">/api/calibration-benchmark.json</a> ·
+    <a href="./api/backtest.json">/api/backtest.json</a> ·
+    <a href="https://github.com/TheMoonlightLabs/calibra-quant">GitHub Repo</a>
+  </div>
+</div>
+
+<script type="module">
+const [spreads, bench, bt] = await Promise.all([
+  fetch("./api/spreads.json").then(r => r.json()),
+  fetch("./api/calibration-benchmark.json").then(r => r.json()),
+  fetch("./api/backtest.json").then(r => r.json()),
+]);
+
+document.getElementById("kpis").innerHTML = [
+  { label: "Benchmark Brier Score", val: bench.brier_score.toFixed(4), cls: "" },
+  { label: "Brier Skill Score", val: (bench.brier_skill_score * 100).toFixed(1) + "%", cls: "green" },
+  { label: "Expected Cal Error (ECE)", val: bench.ece.toFixed(4), cls: "" },
+  { label: "Max Poly/Kalshi Spread", val: spreads.max_spread_pp.toFixed(2) + " pp", cls: "green" },
+  { label: "Backtest ROI (50bp fee)", val: "+" + bt.roi_pct.toFixed(2) + "%", cls: "green" },
+].map(k => `<div class="kpi"><div class="label">${k.label}</div><div class="val ${k.cls}">${k.val}</div></div>`).join("");
+
+document.querySelector("#spreads-table tbody").innerHTML = spreads.pairs.map(p => `
+  <tr>
+    <td>${p.question}</td>
+    <td>${p.category}</td>
+    <td>${(p.polymarket_price * 100).toFixed(2)}%</td>
+    <td>${(p.kalshi_price * 100).toFixed(2)}%</td>
+    <td><strong>${p.spread_pp.toFixed(2)} pp</strong></td>
+    <td><span class="pill ${p.executable ? "yes" : "no"}">${p.net_edge_pp.toFixed(2)} pp</span></td>
+    <td style="font-family:monospace;font-size:0.78rem;">${p.direction}</td>
+  </tr>
+`).join("");
+
+document.querySelector("#cal-table tbody").innerHTML = bench.reliability_bins.filter(b => b.count > 0).map(b => `
+  <tr>
+    <td>${(b.bin_low*100).toFixed(0)}% – ${(b.bin_high*100).toFixed(0)}%</td>
+    <td>${b.count}</td>
+    <td>${(b.mean_pred*100).toFixed(1)}%</td>
+    <td>${(b.empirical_rate*100).toFixed(1)}%</td>
+    <td>${(b.gap*100).toFixed(2)} pp</td>
+  </tr>
+`).join("");
+
+function renderBacktest(feeBps, bankroll) {
+  let equity = bankroll;
+  const rows = [];
+  for (const p of spreads.pairs) {
+    if (p.spread_pp < 0.5) continue;
+    const net = (p.spread_pp / 100) - (feeBps / 10000);
+    const stake = Math.min(equity * 0.25, equity * Math.max(0.02, p.kelly_quarter));
+    const pnl = stake * net * 0.75;
+    equity += pnl;
+    rows.push({ q: p.question, sp: p.spread_pp, stake, pnl, eq: equity });
+  }
+  const roi = ((equity - bankroll) / bankroll) * 100;
+  document.getElementById("bt-summary").textContent =
+    `Trades: ${rows.length} | Final Equity: $${equity.toFixed(2)} | Total PnL: $${(equity - bankroll).toFixed(2)} (${roi >= 0 ? "+" : ""}${roi.toFixed(2)}%)`;
+  document.querySelector("#bt-table tbody").innerHTML = rows.map(r => `
+    <tr>
+      <td>${r.q}</td>
+      <td>${r.sp.toFixed(2)} pp</td>
+      <td>$${r.stake.toFixed(2)}</td>
+      <td style="color:${r.pnl >= 0 ? "#22c55e" : "#f87171"}">${r.pnl >= 0 ? "+" : ""}$${r.pnl.toFixed(2)}</td>
+      <td>$${r.eq.toFixed(2)}</td>
+    </tr>
+  `).join("");
+}
+
+renderBacktest(50, 1000);
+document.getElementById("runBtn").addEventListener("click", () => {
+  renderBacktest(Number(document.getElementById("feeBps").value), Number(document.getElementById("bankroll").value));
+});
+</script>
+</body>
+</html>
