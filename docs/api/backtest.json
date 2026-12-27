@@ -1,0 +1,98 @@
+{
+  "ok": true,
+  "params": {
+    "entryThresholdPp": 0.5,
+    "feeBps": 50,
+    "bankroll": 1000,
+    "kellyFraction": 0.25
+  },
+  "trades_count": 8,
+  "win_rate": 0.75,
+  "initial_bankroll": 1000,
+  "final_equity": 1001.8,
+  "total_pnl_usd": 1.8,
+  "roi_pct": 0.18,
+  "max_drawdown_pct": 0,
+  "trades": [
+    {
+      "question": "Will there be no change in Fed interest rates after the March 2027 meeting?",
+      "kalshi_ticker": "KXFEDDECISION-27MAR-H0",
+      "spread_pp": 2.5,
+      "net_edge_pp": 2,
+      "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+      "stake_usd": 21.9,
+      "pnl_usd": 0.33,
+      "equity_after": 1000.33
+    },
+    {
+      "question": "Will the Fed increase interest rates by 50+ bps after the January 2027 meeting?",
+      "kalshi_ticker": "KXFEDDECISION-27JAN-H26",
+      "spread_pp": 1.25,
+      "net_edge_pp": 0.75,
+      "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+      "stake_usd": 123.54,
+      "pnl_usd": 0.69,
+      "equity_after": 1001.02
+    },
+    {
+      "question": "Will Bitcoin reach $120,000 by December 31, 2026?",
+      "kalshi_ticker": "KXBTCMAXY-26DEC31-119999.99",
+      "spread_pp": 0.9,
+      "net_edge_pp": 0.4,
+      "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+      "stake_usd": 100.1,
+      "pnl_usd": 0.3,
+      "equity_after": 1001.32
+    },
+    {
+      "question": "Will Bitcoin reach $100,000 by December 31, 2026?",
+      "kalshi_ticker": "KXBTCMAXY-26DEC31-99999.99",
+      "spread_pp": 0.85,
+      "net_edge_pp": 0.35,
+      "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+      "stake_usd": 87.62,
+      "pnl_usd": 0.23,
+      "equity_after": 1001.55
+    },
+    {
+      "question": "Will Ethereum reach $3,500 by December 31, 2026?",
+      "kalshi_ticker": "KXETHMAXY-27JAN01-3500.00",
+      "spread_pp": 0.85,
+      "net_edge_pp": 0.35,
+      "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+      "stake_usd": 87.64,
+      "pnl_usd": 0.23,
+      "equity_after": 1001.78
+    },
+    {
+      "question": "Will the Fed decrease interest rates by 25 bps after the January 2027 meeting?",
+      "kalshi_ticker": "KXFEDDECISION-27JAN-C25",
+      "spread_pp": 0.6,
+      "net_edge_pp": 0.1,
+      "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+      "stake_usd": 25.04,
+      "pnl_usd": 0.02,
+      "equity_after": 1001.8
+    },
+    {
+      "question": "Will there be no change in Fed interest rates after the January 2027 meeting?",
+      "kalshi_ticker": "KXFEDDECISION-27JAN-H0",
+      "spread_pp": 0.5,
+      "net_edge_pp": 0,
+      "direction": "BUY_POLY_YES / SELL_KALSHI_YES",
+      "stake_usd": 20.04,
+      "pnl_usd": 0,
+      "equity_after": 1001.8
+    },
+    {
+      "question": "Will the Fed increase interest rates by 25 bps after the January 2027 meeting?",
+      "kalshi_ticker": "KXFEDDECISION-27JAN-H25",
+      "spread_pp": 0.5,
+      "net_edge_pp": 0,
+      "direction": "BUY_KALSHI_YES / SELL_POLY_YES",
+      "stake_usd": 20.04,
+      "pnl_usd": 0,
+      "equity_after": 1001.8
+    }
+  ]
+}
